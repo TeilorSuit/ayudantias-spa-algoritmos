@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ayudantía Algoritmos · Semana 7 · Estructuras de control combinadas</title>
+<meta name="claude:search" content="Mini página de diapositivas para una tutoría de algoritmos en C#, semana 7. Cada ejercicio muestra el enunciado, la salida esperada y un temporizador con cuenta regresiva; la diapositiva siguiente trae la resolución con notas laterales. Tema oscuro, se navega con flechas.">
+<style>
+:root{--bg:#10151f;--bg2:#171e2c;--card:#1d2636;--tx:#eef1f7;--mut:#9aa7bd;--ac:#ffc857;--ac2:#4fd1c5;--bad:#ff8a80}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;background:#05080e;overflow:hidden;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--tx)}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center;}
+.slide{position:absolute;inset:0;padding:90px 120px 110px;background:var(--bg);display:none;flex-direction:column}
+.slide.on{display:flex}
+.slide.alt{background:var(--bg2)}
+h1{font-size:104px;line-height:1.05;letter-spacing:-2px}
+h2{font-size:64px;line-height:1.1;margin-bottom:28px;letter-spacing:-1px}
+h3{font-size:34px;color:var(--ac);margin-bottom:12px}
+p,li{font-size:34px;line-height:1.4}
+ul,ol{padding-left:44px}li{margin:8px 0}
+.mut{color:var(--mut)}
+.tag{display:inline-block;font-size:24px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--bg);background:var(--ac);padding:6px 16px;border-radius:8px;margin-bottom:22px;align-self:flex-start}
+.tag.t2{background:var(--ac2)}.tag.t3{background:var(--bad)}
+.row{display:flex;gap:36px}.row>*{flex:1;min-width:0}
+.card{background:var(--card);border-radius:20px;padding:30px 34px}
+.q{border-left:8px solid var(--ac2)}
+pre{background:#0a0e16;border-radius:16px;padding:26px 32px;font:28px/1.45 "Cascadia Code",Consolas,monospace;color:#e6edf7;overflow:hidden;white-space:pre}
+pre .k{color:#ff9ac1}pre .s{color:#a5e075}pre .c{color:#7d8aa3}pre .n{color:#ffc857}
+code{font:30px Consolas,monospace;background:#0a0e16;padding:2px 10px;border-radius:8px;color:var(--ac)}
+table{border-collapse:collapse;font-size:30px}th,td{border:2px solid #2c3850;padding:10px 22px;text-align:center}th{background:#222d42;color:var(--ac)}
+.rv{opacity:0;transform:translateY(14px);transition:.35s;pointer-events:none;height:0;overflow:hidden;margin:0!important;padding-top:0!important;padding-bottom:0!important}
+.rv.show{opacity:1;transform:none;pointer-events:auto;height:auto;overflow:visible;margin:inherit!important}
+.foot{position:absolute;left:120px;right:120px;bottom:36px;display:flex;justify-content:space-between;color:var(--mut);font-size:24px}
+.big{font-size:44px;line-height:1.35}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+.steps .card{text-align:center}.steps b{font-size:60px;color:var(--ac);display:block}.steps span{font-size:32px;font-weight:700}
+.tl div{display:flex;gap:26px;align-items:baseline;padding:12px 0;border-bottom:2px solid #263148;font-size:34px}
+.tl b{width:210px;color:var(--ac);flex:none}
+#hint{position:fixed;right:14px;bottom:10px;color:#6b7891;font:14px system-ui;z-index:9}
+
+.timer{margin-top:22px;background:var(--card);border-radius:20px;padding:20px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;border:3px solid #2c3850}
+.timer.end{border-color:var(--bad);animation:bl 1s steps(2) 3}
+@keyframes bl{50%{background:#4a2326}}
+.clock{font:700 96px/1 Consolas,monospace;color:var(--ac)}
+.ctl{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+button{font:700 26px system-ui;border:0;border-radius:12px;padding:10px 22px;background:var(--ac2);color:#08121a;cursor:pointer}
+button.reset{background:#33415c;color:var(--tx)}
+label{font-size:24px;color:var(--mut)}input.mins{width:80px;font:24px system-ui;padding:4px 8px;border-radius:8px;border:2px solid #33415c;background:#0a0e16;color:var(--tx)}
+.sol{align-items:flex-start}.notes{flex:1;display:flex;flex-direction:column;gap:14px}.note{padding:16px 24px!important}.note h3{font-size:28px;margin-bottom:4px}
+#nav{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);display:flex;gap:10px;z-index:9}#nav button{font-size:16px;padding:6px 16px;background:#222d42;color:var(--mut)}
+</style></head><body>
+<div id="stage"><section class="slide" data-n="Portada"><div style="margin:auto 0"><span class="tag">Semana 7 · Ayudantía</span><h1>Estructuras de control<br>combinadas</h1><p class="mut" style="margin-top:36px;font-size:40px">for · do-while · if dentro de ciclos</p><p class="mut" style="margin-top:60px;font-size:30px">Algoritmos y Lógica de Programación · UTEQ · Primero A y B</p></div></section><section class="slide alt" data-n="Repaso"><span class="tag">Repaso</span><h2>for y do-while</h2><div class="row">
+<pre><span class="c">// for: sé cuántas veces repito</span>
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= <span class="n">5</span>; i++)
+{
+    Console.WriteLine(i);
+}
+
+<span class="c">// do-while: primero hace, después pregunta</span>
+<span class="k">int</span> n;
+<span class="k">do</span>
+{
+    Console.Write(<span class="s">"Número positivo: "</span>);
+    n = <span class="k">int</span>.Parse(Console.ReadLine()!);
+}
+<span class="k">while</span> (n &lt;= <span class="n">0</span>);</pre>
+<div><div class="card q"><h3>while</h3><p>Pregunta antes de entrar. Puede no ejecutarse nunca.</p></div><div class="card q" style="margin-top:22px"><h3>do-while</h3><p>Se ejecuta al menos una vez. Útil para validar y para «¿otro?».</p></div><div class="card q" style="margin-top:22px"><h3>for</h3><p>Cuando sabes cuántas veces se repite.</p></div></div></div></section><section class="slide" data-n="Ejercicio 1">
+ <span class="tag">Ejercicio 1</span><h2>Pedidos de la cafetería</h2>
+ <div class="row"><div>
+  <p>Una cafetería registra los pedidos de sus clientes. Después de cada pedido, el programa pregunta si se desea registrar otro <b>(s/n)</b>. Al finalizar, mostrar cuántos pedidos se registraron, el total vendido y el valor del pedido más alto.</p>
+  <h3 style="margin-top:26px">Debe mostrar</h3><ul style="font-size:30px"><li>Cantidad de pedidos</li><li>Total vendido</li><li>Pedido más alto</li></ul>
+ </div><div>
+  <div class="card"><h3>Ejemplo de salida</h3><pre style="font-size:25px;padding:18px 22px">Valor del pedido: 5.50
+¿Registrar otro? (s/n): s
+Valor del pedido: 3.00
+¿Registrar otro? (s/n): s
+Valor del pedido: 8.25
+¿Registrar otro? (s/n): n
+Pedidos registrados: 3
+Total vendido: $16.75
+Pedido más alto: $8.25</pre></div>
+  <div class="timer" data-t="1"><div class="clock">15:00</div>
+<div class="ctl"><button class="play">▶ Iniciar</button><button class="reset">↺</button>
+<label>min <input class="mins" type="number" min="1" max="90" value="15"></label></div></div>
+ </div></div></section><section class="slide alt" data-n="Resolución 1">
+ <span class="tag t2">Resolución · Ejercicio 1</span><h2 style="font-size:52px;margin-bottom:18px">Resolución: pedidos de la cafetería</h2>
+ <div class="row sol"><pre style="font-size:22px;padding:18px 24px;flex:1.5"><span class="k">int</span> pedidos = <span class="n">0</span>;
+<span class="k">double</span> total = <span class="n">0</span>;
+<span class="k">double</span> mayor = <span class="n">0</span>;
+<span class="k">string</span> respuesta;
+
+<span class="k">do</span>
+{
+    Console.Write(<span class="s">"Valor del pedido: "</span>);
+    <span class="k">double</span> valor = <span class="k">double</span>.Parse(Console.ReadLine()!);
+
+    total += valor;
+    pedidos++;
+
+    <span class="k">if</span> (valor &gt; mayor)
+    {
+        mayor = valor;
+    }
+
+    Console.Write(<span class="s">"¿Registrar otro pedido? (s/n): "</span>);
+    respuesta = Console.ReadLine()!;
+}
+<span class="k">while</span> (respuesta == <span class="s">"s"</span> || respuesta == <span class="s">"S"</span>);
+
+Console.WriteLine(<span class="s">"Pedidos registrados: "</span> + pedidos);
+Console.WriteLine(<span class="s">"Total vendido: $"</span> + total);
+Console.WriteLine(<span class="s">"Pedido más alto: $"</span> + mayor);</pre><div class="notes"><div class="card note"><h3>do-while</h3><p style="font-size:28px">El primer pedido siempre se registra; después se pregunta si hay otro.</p></div><div class="card note"><h3>Variable fuera del ciclo</h3><p style="font-size:28px"><code>respuesta</code> se declara antes del do para que el while pueda leerla.</p></div><div class="card note"><h3>Contador y acumulador</h3><p style="font-size:28px"><code>pedidos++</code> cuenta y <code>total += valor</code> suma en cada vuelta.</p></div><div class="card note"><h3>if para el mayor</h3><p style="font-size:28px">Si el valor supera al guardado en <code>mayor</code>, lo reemplaza.</p></div><div class="card note"><h3>Mayúscula o minúscula</h3><p style="font-size:28px">Se compara con «s» y «S».</p></div></div></div></section><section class="slide" data-n="Ejercicio 2">
+ <span class="tag">Ejercicio 2</span><h2>Notas del curso</h2>
+ <div class="row"><div>
+  <p>Un docente quiere conocer los resultados de su curso. El programa solicita la cantidad de estudiantes y luego la nota de cada uno (sobre 10). Al finalizar, mostrar cuántos aprobaron (nota mayor o igual a 7), cuántos reprobaron y el promedio del curso.</p>
+  <h3 style="margin-top:26px">Debe mostrar</h3><ul style="font-size:30px"><li>Aprobados</li><li>Reprobados</li><li>Promedio del curso</li></ul>
+ </div><div>
+  <div class="card"><h3>Ejemplo de salida</h3><pre style="font-size:25px;padding:18px 22px">Cantidad de estudiantes: 4
+Nota del estudiante 1: 8
+Nota del estudiante 2: 6,5
+Nota del estudiante 3: 9
+Nota del estudiante 4: 7
+Aprobados: 3
+Reprobados: 1
+Promedio del curso: 7,625</pre></div>
+  <div class="timer" data-t="2"><div class="clock">15:00</div>
+<div class="ctl"><button class="play">▶ Iniciar</button><button class="reset">↺</button>
+<label>min <input class="mins" type="number" min="1" max="90" value="15"></label></div></div>
+ </div></div></section><section class="slide alt" data-n="Resolución 2">
+ <span class="tag t2">Resolución · Ejercicio 2</span><h2 style="font-size:52px;margin-bottom:18px">Resolución: notas del curso</h2>
+ <div class="row sol"><pre style="font-size:22px;padding:18px 24px;flex:1.5"><span class="k">int</span> cantidad;
+Console.Write(<span class="s">"Cantidad de estudiantes: "</span>);
+cantidad = <span class="k">int</span>.Parse(Console.ReadLine()!);
+
+<span class="k">int</span> aprobados = <span class="n">0</span>;
+<span class="k">int</span> reprobados = <span class="n">0</span>;
+<span class="k">double</span> suma = <span class="n">0</span>;
+
+<span class="k">for</span> (<span class="k">int</span> i = <span class="n">1</span>; i &lt;= cantidad; i++)
+{
+    Console.Write(<span class="s">"Nota del estudiante "</span> + i + <span class="s">": "</span>);
+    <span class="k">double</span> nota = <span class="k">double</span>.Parse(Console.ReadLine()!);
+
+    suma += nota;
+
+    <span class="k">if</span> (nota &gt;= <span class="n">7</span>)
+    {
+        aprobados++;
+    }
+    <span class="k">else</span>
+    {
+        reprobados++;
+    }
+}
+
+<span class="k">double</span> promedio = suma / cantidad;
+
+Console.WriteLine(<span class="s">"Aprobados: "</span> + aprobados);
+Console.WriteLine(<span class="s">"Reprobados: "</span> + reprobados);
+Console.WriteLine(<span class="s">"Promedio del curso: "</span> + promedio);</pre><div class="notes"><div class="card note"><h3>for</h3><p style="font-size:28px">Se sabe cuántas vueltas hay: la cantidad que ingresó el usuario.</p></div><div class="card note"><h3>if / else</h3><p style="font-size:28px">Decide qué contador aumenta según la nota (<code>&gt;= 7</code>).</p></div><div class="card note"><h3>Acumulador</h3><p style="font-size:28px"><code>suma += nota</code> guarda el total de notas.</p></div><div class="card note"><h3>Promedio al final</h3><p style="font-size:28px">Se calcula una sola vez, fuera del for.</p></div><div class="card note"><h3>Cuidado</h3><p style="font-size:28px">Con 0 estudiantes el promedio no se puede calcular (NaN).</p></div></div></div></section><section class="slide alt" data-n="Pausa"><div style="margin:auto;text-align:center"><h1>Pausa</h1><p class="mut" style="margin-top:30px;font-size:44px">Volvemos con el reto integrador.</p><div class="timer" data-t="9"><div class="clock">10:00</div>
+<div class="ctl"><button class="play">▶ Iniciar</button><button class="reset">↺</button>
+<label>min <input class="mins" type="number" min="1" max="90" value="10"></label></div></div></div></section><section class="slide" data-n="Ejercicio 3">
+ <span class="tag">Ejercicio 3</span><h2>Reto integrador: minutos de ejercicio</h2>
+ <div class="row"><div>
+  <p>Un estudiante registra cuántos minutos hizo ejercicio cada día de la semana (7 días). Cada valor debe estar entre 0 y 300; si no lo está, el programa debe volver a pedirlo. Al finalizar, mostrar el total de minutos, cuántos días entrenó al menos 30 minutos y si cumplió la meta semanal de 150 minutos.</p>
+  <h3 style="margin-top:26px">Debe mostrar</h3><ul style="font-size:30px"><li>Total de minutos de la semana</li><li>Días con al menos 30 minutos</li><li>Si cumplió la meta de 150</li></ul>
+ </div><div>
+  <div class="card"><h3>Ejemplo de salida</h3><pre style="font-size:25px;padding:18px 22px">Minutos del día 4: 35
+Minutos del día 5: 350
+Valor no válido. Debe estar entre 0 y 300.
+Minutos del día 5: 30
+...
+Total de la semana: 230 minutos
+Días con al menos 30 minutos: 5
+¡Meta semanal cumplida!</pre></div>
+  <div class="timer" data-t="3"><div class="clock">20:00</div>
+<div class="ctl"><button class="play">▶ Iniciar</button><button class="reset">↺</button>
+<label>min <input class="mins" type="number" min="1" max="90" value="20"></label></div></div>
+ </div></div></section><section class="slide alt" data-n="Resolución 3">
+ <span class="tag t2">Resolución · Ejercicio 3</span><h2 style="font-size:52px;margin-bottom:18px">Resolución: minutos de ejercicio</h2>
+ <div class="row sol"><pre style="font-size:22px;padding:18px 24px;flex:1.5"><span class="k">int</span> total = <span class="n">0</span>;
+<span class="k">int</span> diasActivos = <span class="n">0</span>;
+
+<span class="k">for</span> (<span class="k">int</span> dia = <span class="n">1</span>; dia &lt;= <span class="n">7</span>; dia++)
+{
+    <span class="k">int</span> minutos;
+
+    <span class="k">do</span>
+    {
+        Console.Write(<span class="s">"Minutos del día "</span> + dia + <span class="s">": "</span>);
+        minutos = <span class="k">int</span>.Parse(Console.ReadLine()!);
+
+        <span class="k">if</span> (minutos &lt; <span class="n">0</span> || minutos &gt; <span class="n">300</span>)
+        {
+            Console.WriteLine(<span class="s">"Valor no válido. Debe estar entre 0 y 300."</span>);
+        }
+    }
+    <span class="k">while</span> (minutos &lt; <span class="n">0</span> || minutos &gt; <span class="n">300</span>);
+
+    total += minutos;
+
+    <span class="k">if</span> (minutos &gt;= <span class="n">30</span>)
+    {
+        diasActivos++;
+    }
+}
+
+Console.WriteLine(<span class="s">"Total de la semana: "</span> + total + <span class="s">" minutos"</span>);
+Console.WriteLine(<span class="s">"Días con al menos 30 minutos: "</span> + diasActivos);
+
+<span class="k">if</span> (total &gt;= <span class="n">150</span>)
+{
+    Console.WriteLine(<span class="s">"¡Meta semanal cumplida!"</span>);
+}
+<span class="k">else</span>
+{
+    Console.WriteLine(<span class="s">"Faltaron "</span> + (<span class="n">150</span> - total) + <span class="s">" minutos para la meta."</span>);
+}</pre><div class="notes"><div class="card note"><h3>for + do-while</h3><p style="font-size:28px">El for recorre los 7 días; el do-while repite la pregunta mientras el dato sea inválido.</p></div><div class="card note"><h3>Variable fuera del do</h3><p style="font-size:28px"><code>minutos</code> se declara antes del do para que el while la vea.</p></div><div class="card note"><h3>Condición con ||</h3><p style="font-size:28px"><code>minutos &lt; 0 || minutos &gt; 300</code>: con &amp;&amp; nunca sería verdadera.</p></div><div class="card note"><h3>Sumar solo datos válidos</h3><p style="font-size:28px">El total y el contador se actualizan después de validar.</p></div><div class="card note"><h3>Meta al final</h3><p style="font-size:28px">El if de los 150 minutos va fuera del for.</p></div></div></div></section><section class="slide" data-n="Cierre"><div style="margin:auto 0"><h1>Resumen</h1><ul class="big" style="margin-top:34px"><li>for: se sabe cuántas veces. do-while: al menos una vez.</li><li>if dentro del ciclo para contar, comparar y decidir.</li><li>Contadores y acumuladores: se declaran antes y se muestran después.</li></ul></div></section></div>
+<div id="nav"><button id="pv">← Anterior</button><button id="nx">Siguiente →</button></div>
+<script>
+const stage=document.getElementById('stage'),sl=[...document.querySelectorAll('.slide')];
+let cur=0;
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform='translate(-50%,-50%) scale('+s+')'}
+addEventListener('resize',fit);fit();
+sl.forEach((s,i)=>{const f=document.createElement('div');f.className='foot';f.innerHTML='<span>Ayudantía · Semana 7</span><span>'+s.dataset.n+' · '+(i+1)+'/'+sl.length+'</span>';s.appendChild(f)});
+
+function show(i){cur=Math.max(0,Math.min(sl.length-1,i));sl.forEach((s,k)=>s.classList.toggle('on',k==cur));try{history.replaceState(null,'','#'+(cur+1))}catch(e){}}
+function next(){show(cur+1)}function prev(){show(cur-1)}
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next()}else if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();prev()}else if(e.key=='Home')show(0);else if(e.key=='End')show(sl.length-1)});
+document.getElementById('pv').onclick=prev;document.getElementById('nx').onclick=next;
+document.querySelectorAll('.timer').forEach(t=>{const c=t.querySelector('.clock'),p=t.querySelector('.play'),m=t.querySelector('.mins');let left=parseInt(m.value)*60,iv=null;
+ const draw=()=>{c.textContent=String(Math.floor(left/60)).padStart(2,'0')+':'+String(left%60).padStart(2,'0')};
+ const stop=()=>{clearInterval(iv);iv=null;p.textContent='▶ Iniciar'};
+ p.onclick=()=>{p.blur();if(iv){stop();p.textContent='▶ Seguir';return}t.classList.remove('end');if(left<=0)left=parseInt(m.value)*60;draw();p.textContent='⏸ Pausa';iv=setInterval(()=>{left--;draw();if(left<=0){stop();t.classList.add('end')}},1000)};
+ t.querySelector('.reset').onclick=e=>{e.target.blur();stop();t.classList.remove('end');left=parseInt(m.value)*60;draw()};
+ m.onchange=()=>{stop();t.classList.remove('end');left=Math.max(1,parseInt(m.value)||1)*60;draw()};
+});
+const h=parseInt(location.hash.slice(1));show(h>0&&h<=sl.length?h-1:0);
+</script></body></html>
